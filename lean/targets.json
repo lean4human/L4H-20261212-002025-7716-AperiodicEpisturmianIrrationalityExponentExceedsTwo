@@ -24,6 +24,30 @@
           "value": "这道题检验非最终周期上斯图姆数字序列的结构，是否总能使对应实数的有理逼近指数严格超过一般无理数所保证的界。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two is included. Periodicity after any prefix is excluded. The first summand has exponent one, an approximation at equality is excluded, and the exponent supremum may be infinite.",
+        "correspondence": {
+          "conclusion": "Every admitted word and base admit a real exponent strictly above two with infinitely many distinct rational approximations satisfying the strict reciprocal-power inequality.",
+          "correspondence": "A real witness above two is equivalent to the relevant supremum exceeding two. The reduced positive denominator and the sum with its first digit in position one preserve the two definitions.",
+          "definitions": "Sections Two and Three supply aperiodicity, factors, right special factors and the episturmian characterization. Definitions Seven dot One and Seven dot Two supply rational approximation and the base expansion.",
+          "hypotheses": "The base is any integer at least two. Its digits form the alphabet for a one-sided infinite word whose language is reversal-closed with at most one right special factor per length and whose letters are aperiodic.",
+          "reviewer": "site-review-7KD0HW6WquoalFRNZTRTbanrpCov3x8A5z9OVolPiVM",
+          "scope": "The target is the second question and includes both regular and nonregular aperiodic episturmian words. The two questions have separate original locators within the same entry.",
+          "source_statement": "Question Eight dot Seven on printed page forty-six first asks about regular episturmian words, then explicitly asks about all aperiodic episturmian words. The second question carries forward the same strict inequality for the real expansion."
+        },
+        "dependencies": "The target imports Mathlib for the real infinite sum, real powers and rational numbers. The source correspondence uses Peltomäki’s own definitions and language characterization. The nearby partial results supply background for the open question.",
+        "domains": "The base guard represents exactly the allowed integer bases. The digit type accurately describes their alphabets, including words using only some digits. Natural indices represent one-sided words and rational values use their canonical denominators.",
+        "evidence": {
+          "audit_sha256": "06f77333c6b0d32ac67fd7b6e3401359b69112e013f2fb67c6e56528ab09a792",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3cd9f714729fe5cde441ee14907f399f5410d4eb19a3d9aece5f02e7be4b81ac"
+        },
+        "nonvacuity": "A binary Fibonacci word in base two is a one-sided aperiodic episturmian word. Its digit series converges by comparison with a geometric series.",
+        "preparer": "site-publication-a29385762a4c082d531a747bce0fef2fa09237ef",
+        "reviewer": "site-review-7KD0HW6WquoalFRNZTRTbanrpCov3x8A5z9OVolPiVM",
+        "source_sha256": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858",
+        "target_digest": "c648baf89f1ea45233380fd7fbc5039ae1d12da5127ed78baa7fb87bb94b53fe"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "a29385762a4c082d531a747bce0fef2fa09237ef",
         "sha256": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c648baf89f1ea45233380fd7fbc5039ae1d12da5127ed78baa7fb87bb94b53fe"
     }
   }
