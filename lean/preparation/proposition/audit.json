@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two is included. A word may use a proper subset of the digit alphabet, as in Definition Seven dot Two.",
+      "clause": "base-and-digit-word",
+      "conclusion": "The base and word parameters carry through to the conditional irrationality-exponent bound.",
+      "definitions": "The bases in this integer range are represented by naturals, and the values of Fin b are exactly the allowed digits.",
+      "dependencies": "Definition Seven dot Two fixes the alphabet and sum. The binder uses natural indices and finite digit types from Mathlib.",
+      "hypotheses": "The guard admits each natural base at least two. The dependent word type restricts each letter to that base’s digit alphabet.",
+      "nonvacuity": "The aperiodic binary Fibonacci word is an admissible instance at base two and at any larger base.",
+      "quantifiers": "Every integer base at least two and every one-sided infinite digit word in that base are quantified universally.",
+      "scope_and_credit": "Peltomäki introduced this digit expansion convention in Definition Seven dot Two on printed page forty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction includes the empty list. Its right extensions are precisely the individual digits that occur in the word.",
+      "clause": "finite-factors-and-right-extensions",
+      "conclusion": "The two local predicates give the source language and its right special factors for all finite lengths.",
+      "definitions": "The list of letters at consecutive offsets gives exactly the finite contiguous block. List append gives one-letter right extensions.",
+      "dependencies": "The definitions use finite lists, finite offsets and natural starts and feed the two episturmian hypotheses.",
+      "hypotheses": "The two appended lists must both occur in the same word. Either occurrence supplies an occurrence of their shared prefix.",
+      "nonvacuity": "Each finite prefix occurs at start zero. In the binary Fibonacci word both letters occur and give the empty factor two extensions.",
+      "quantifiers": "A factor has some natural start index. A right special factor has two distinct right extension letters.",
+      "scope_and_credit": "This is the factor and right special convention of Peltomäki’s Section Two on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero has just one candidate list. The uniqueness condition permits a length with zero right special factors.",
+      "clause": "episturmian-characterization",
+      "conclusion": "Equality of any two qualifying factors at one length expresses the stated upper bound of one right special factor.",
+      "definitions": "The two conditions are the equivalent language characterization in Section Three. Reversal is an involution on finite lists.",
+      "dependencies": "The characterization uses the factor and right special predicates and the standard reversal and length operations on lists.",
+      "hypotheses": "Reversal closure and uniqueness by length are separate antecedents of the irrationality-exponent conclusion.",
+      "nonvacuity": "Aperiodic binary Fibonacci words supply instances of the language characterization given in Section Three.",
+      "quantifiers": "Reversal is checked for every finite factor. Any two right special lists of equal length must coincide.",
+      "scope_and_credit": "Peltomäki states this equivalent characterization on printed page five and attributes it to reference sixteen, theorem five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusion includes periodicity from the first letter and eventual periodicity after an arbitrarily long prefix. A period is positive.",
+      "clause": "aperiodicity",
+      "conclusion": "This hypothesis yields the full aperiodic scope explicitly asked for in the second question.",
+      "definitions": "The shift equality from the starting position onward is equivalent to the source form of a finite prefix followed by repetitions of a nonempty block.",
+      "dependencies": "The natural indexing is the same indexing used for the digit word and for finite factors, with an offset of one from the paper.",
+      "hypotheses": "The negation excludes every eventual-period witness and is an antecedent for each word already satisfying the language conditions.",
+      "nonvacuity": "The binary Fibonacci word is aperiodic, so the restriction leaves a nonempty class even at base two.",
+      "quantifiers": "A proposed eventual period consists of a natural starting position and a positive natural period that work at every later index.",
+      "scope_and_credit": "Peltomäki defines aperiodicity on printed page four and expressly asks for all aperiodic episturmian words on page forty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is the first digit over the base. Zero digits contribute zero and the maximal allowed digit is one less than the base.",
+      "clause": "base-expansion",
+      "conclusion": "The real value xi in the approximation inequality is the base expansion from Definition Seven dot Two.",
+      "definitions": "The digit value and base are cast to reals, then the digit is divided by the base to the power given by its one-based position.",
+      "dependencies": "The summation is Mathlib’s infinite real sum, and the paper’s convergence setting follows from the base and digit constraints.",
+      "hypotheses": "The base bound and digit range give a convergent nonnegative series dominated termwise by a geometric series.",
+      "nonvacuity": "The convergence comparison applies to every allowed digit word, including the admissible Fibonacci example.",
+      "quantifiers": "The sum runs over all digit positions starting with the first, which has natural index zero in Lean.",
+      "scope_and_credit": "Peltomäki specifies this base expansion in Definition Seven dot Two on printed page forty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reduced denominator can be one and cannot be zero. Boundary equality in the approximation is excluded.",
+      "clause": "rational-approximation",
+      "conclusion": "The set is infinite exactly when infinitely many distinct reduced rational approximants satisfy the strict inequality.",
+      "definitions": "Absolute value gives the approximation error. The real power of the canonical denominator gives the same reciprocal as the paper.",
+      "dependencies": "The argument uses the canonical representation of Mathlib rationals, the coercion to reals and the real power operation.",
+      "hypotheses": "The approximation uses the already defined xi and positive denominators. For the positive exponents relevant here, reducing a fraction preserves any strict approximation it already satisfies.",
+      "nonvacuity": "Infinitude counts distinct rationals, so multiple representations of a single value cannot contribute extra witnesses.",
+      "quantifiers": "At a fixed real exponent, infinitude is over distinct rational values. Each rational has a canonical reduced positive denominator.",
+      "scope_and_credit": "Peltomäki gives the inequality and infinitely many rational solutions in Definition Seven dot One on printed page forty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A supremum equal to two gives no witness strictly above two. An infinite supremum supplies a real witness above two.",
+      "clause": "strict-threshold-and-scope",
+      "conclusion": "The Lean proposition is the affirmative answer to Question Eight dot Seven’s second question with the strict inequality in the same direction.",
+      "definitions": "The supremum of the admissible exponents exceeds two exactly when some admissible real exponent exceeds two, including an unbounded set of exponents.",
+      "dependencies": "The equivalence with the supremum formulation uses Definition Seven dot One. Theorem Seven dot Four and the separate finiteness criterion provide partial results.",
+      "hypotheses": "The witness follows the hypotheses for the base, digit type, episturmian language and aperiodicity. There is no regularity or partial-quotient assumption.",
+      "nonvacuity": "Aperiodic binary episturmian words make the hypotheses satisfiable. The assertion about every admissible word is the open proof obligation.",
+      "quantifiers": "Each admissible base and word can have its own real witness strictly above two, with infinitely many distinct approximants at that witness.",
+      "scope_and_credit": "Peltomäki asks the all-aperiodic question on page forty-six after the regular-only question. The Trureturing theorem concerns his separate Conjecture Eight dot Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3cd9f714729fe5cde441ee14907f399f5410d4eb19a3d9aece5f02e7be4b81ac",
+  "repository": "lean4human/L4H-20261212-002025-7716-AperiodicEpisturmianIrrationalityExponentExceedsTwo",
+  "reviewer_operation": "site-review-7KD0HW6WquoalFRNZTRTbanrpCov3x8A5z9OVolPiVM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Question Eight dot Seven inherits the preceding sentence’s strict irrationality-exponent inequality and changes the word domain to every aperiodic episturmian word. The audit traces the inherited base and expansion to Definition Seven dot Two, the exponent and approximation to Definition Seven dot One, and the word hypotheses to Sections Two and Three. The frozen proposition quantifies over the allowed bases and digit words and asks for a real exponent above two, which is equivalent to the prescribed supremum exceeding two.",
+  "source_digest": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858",
+  "target_id": "proposition"
+}

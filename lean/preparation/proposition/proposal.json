@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer base $b\\ge 2$ and an infinite word $t=t_1t_2\\cdots$ over the digits $\\{0,1,\\ldots,b-1\\}$, define",
+      "id": "base-and-digit-word",
+      "lean_fragment": "∀ b : ℕ, 2 ≤ b → ∀ t : ℕ → Fin b,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite factor is a contiguous block of letters of $t$. It is right special if appending either of two distinct digits yields a factor of $t$.",
+      "id": "finite-factors-and-right-extensions",
+      "lean_fragment": "let factor : List (Fin b) → Prop := fun w =>\n      ∃ start : ℕ, w = List.ofFn (fun i : Fin w.length => t (start + i.val))\n    let rightSpecial : List (Fin b) → Prop := fun w =>\n      ∃ a c : Fin b, a ≠ c ∧ factor (w ++ [a]) ∧ factor (w ++ [c])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $t$ is episturmian if its finite factors are closed under reversal and there is at most one right special factor of each length.",
+      "id": "episturmian-characterization",
+      "lean_fragment": "(∀ w, factor w → factor w.reverse) →\n    (∀ u v : List (Fin b), u.length = v.length → rightSpecial u → rightSpecial v → u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $t$ is one-sided and aperiodic, meaning that it is not ultimately periodic.",
+      "id": "aperiodicity",
+      "lean_fragment": "(¬ ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n → t (n + p) = t n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\xi_{t,b}=\\sum_{n=1}^{\\infty}\\frac{t_n}{b^n}.$$",
+      "id": "base-expansion",
+      "lean_fragment": "let xi : ℝ := tsum (fun n : ℕ => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The irrationality exponent $\\mu(\\xi)$ of a real number $\\xi$ is the supremum, allowing $+\\infty$, of the real numbers $\\rho$ for which infinitely many distinct rationals $p/q$, written in lowest terms with $q>0$, satisfy\n$$\\left|\\xi-\\frac{p}{q}\\right|<\\frac{1}{q^\\rho}.$$",
+      "id": "rational-approximation",
+      "lean_fragment": "Set.Infinite {r : ℚ | abs (xi - (r : ℝ)) < 1 / Real.rpow (r.den : ℝ) rho}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $\\mu(\\xi_{t,b})>2$ for every integer base $b\\ge 2$ and every aperiodic episturmian word $t$ over its digits?",
+      "id": "strict-threshold-and-scope",
+      "lean_fragment": "∃ rho : ℝ, 2 < rho ∧\n      Set.Infinite {r : ℚ | abs (xi - (r : ℝ)) < 1 / Real.rpow (r.den : ℝ) rho}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a29385762a4c082d531a747bce0fef2fa09237ef",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the affirmative answer for every integer base of at least two and every aperiodic episturmian digit word. It expresses the strict bound as the existence of a real exponent above two with infinitely many distinct rational approximants.",
+      "credit": "Jarkko Peltomäki asks this question in the second part of Question Eight dot Seven and proves the strict bound in the regular cases specified in Theorem Seven dot Four. Trureturing proves his separate finiteness criterion for the word Diophantine exponent. Peltomäki’s comparison then gives the strict bound for unbounded partial quotients.",
+      "motivation": "The digit pattern of an aperiodic episturmian expansion is highly constrained. This question asks whether those constraints always improve the exponent of rational approximation beyond the general lower bound of two for irrational numbers.",
+      "statement": "For an integer base $b\\ge 2$ and an infinite word $t=t_1t_2\\cdots$ over the digits $\\{0,1,\\ldots,b-1\\}$, define\n$$\\xi_{t,b}=\\sum_{n=1}^{\\infty}\\frac{t_n}{b^n}.$$\nThe irrationality exponent $\\mu(\\xi)$ of a real number $\\xi$ is the supremum, allowing $+\\infty$, of the real numbers $\\rho$ for which infinitely many distinct rationals $p/q$, written in lowest terms with $q>0$, satisfy\n$$\\left|\\xi-\\frac{p}{q}\\right|<\\frac{1}{q^\\rho}.$$\nIs it true that $\\mu(\\xi_{t,b})>2$ for every integer base $b\\ge 2$ and every aperiodic episturmian word $t$ over its digits?",
+      "title": "Do numbers with aperiodic episturmian expansions always have irrationality exponent greater than two?"
+    },
+    "zh": {
+      "contribution": "冻结目标表达原问题的肯定答案，量化每个至少为二的整数基数和该基数的每个非最终周期上斯图姆数字词。严格下界等价于存在一个大于二的实指数，使相应的严格逼近不等式具有无穷多个互异的有理解。",
+      "credit": "Jarkko Peltomäki 在问题八点七的第二问提出此问题，并在定理七点四证明了其中所列规则情形的严格下界。Trureturing 证明了他另行提出的词的丢番图指数有限性判据。结合 Peltomäki 的指数比较可得部分商无界情形的严格下界。",
+      "motivation": "非最终周期上斯图姆数字序列的因子结构受到很强的限制。原题问这种结构是否总能使对应实数的有理逼近指数严格超过一般无理数所保证的下界二。",
+      "statement": "设整数基数 $b\\ge 2$，$t=t_1t_2\\cdots$ 是数字集 $\\{0,1,\\ldots,b-1\\}$ 上的无限词。定义\n$$\\xi_{t,b}=\\sum_{n=1}^{\\infty}\\frac{t_n}{b^n}.$$\n实数 $\\xi$ 的无理性指数 $\\mu(\\xi)$ 是使下列不等式具有无穷多个互异有理解 $p/q$ 的实数 $\\rho$ 的上确界，允许取值 $+\\infty$。其中 $p/q$ 取既约形式且 $q>0$。\n$$\\left|\\xi-\\frac{p}{q}\\right|<\\frac{1}{q^\\rho}.$$\n对每个整数基数 $b\\ge 2$ 及其数字集上的每个非最终周期上斯图姆词 $t$，是否都有 $\\mu(\\xi_{t,b})>2$？",
+      "title": "以非最终周期上斯图姆词为小数部分的实数，其无理性指数是否总大于二？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002025-7716-AperiodicEpisturmianIrrationalityExponentExceedsTwo",
+  "review_scope": {
+    "boundary_cases": "Base two is included. Periodicity after any prefix is excluded. The first summand has exponent one, an approximation at equality is excluded, and the exponent supremum may be infinite.",
+    "correspondence": {
+      "conclusion": "Every admitted word and base admit a real exponent strictly above two with infinitely many distinct rational approximations satisfying the strict reciprocal-power inequality.",
+      "correspondence": "A real witness above two is equivalent to the relevant supremum exceeding two. The reduced positive denominator and the sum with its first digit in position one preserve the two definitions.",
+      "definitions": "Sections Two and Three supply aperiodicity, factors, right special factors and the episturmian characterization. Definitions Seven dot One and Seven dot Two supply rational approximation and the base expansion.",
+      "hypotheses": "The base is any integer at least two. Its digits form the alphabet for a one-sided infinite word whose language is reversal-closed with at most one right special factor per length and whose letters are aperiodic.",
+      "reviewer": "site-review-7KD0HW6WquoalFRNZTRTbanrpCov3x8A5z9OVolPiVM",
+      "scope": "The target is the second question and includes both regular and nonregular aperiodic episturmian words. The two questions have separate original locators within the same entry.",
+      "source_statement": "Question Eight dot Seven on printed page forty-six first asks about regular episturmian words, then explicitly asks about all aperiodic episturmian words. The second question carries forward the same strict inequality for the real expansion."
+    },
+    "dependencies": "The target imports Mathlib for the real infinite sum, real powers and rational numbers. The source correspondence uses Peltomäki’s own definitions and language characterization. The nearby partial results supply background for the open question.",
+    "domains": "The base guard represents exactly the allowed integer bases. The digit type accurately describes their alphabets, including words using only some digits. Natural indices represent one-sided words and rational values use their canonical denominators.",
+    "nonvacuity": "A binary Fibonacci word in base two is a one-sided aperiodic episturmian word. Its digit series converges by comparison with a geometric series.",
+    "preparer": "site-publication-a29385762a4c082d531a747bce0fef2fa09237ef",
+    "reviewer": "site-review-7KD0HW6WquoalFRNZTRTbanrpCov3x8A5z9OVolPiVM",
+    "source_sha256": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858",
+    "target_digest": "c648baf89f1ea45233380fd7fbc5039ae1d12da5127ed78baa7fb87bb94b53fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Eight, second question of Question Eight dot Seven, printed page forty-six.",
+    "path": "README.md",
+    "prior_credit": "Jarkko Peltomäki proved the strict lower bound for the regular cases specified in Theorem Seven dot Four. The Trureturing proof of Conjecture Eight dot Four, together with Peltomäki’s exponent comparison, gives the strict bound when the directive word has unbounded partial quotients.",
+    "revision": "a29385762a4c082d531a747bce0fef2fa09237ef",
+    "sha256": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858"
+  },
+  "source_digest": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858",
+  "sources": {
+    "README.md": {
+      "sha256": "c908fd32e10931032548d415d21597e5dd9f44a0fea591abba56bb679749c858"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℕ, 2 ≤ b → ∀ t : ℕ → Fin b,\n    let factor : List (Fin b) → Prop := fun w =>\n      ∃ start : ℕ, w = List.ofFn (fun i : Fin w.length => t (start + i.val))\n    let rightSpecial : List (Fin b) → Prop := fun w =>\n      ∃ a c : Fin b, a ≠ c ∧ factor (w ++ [a]) ∧ factor (w ++ [c])\n    (∀ w, factor w → factor w.reverse) →\n    (∀ u v : List (Fin b), u.length = v.length → rightSpecial u → rightSpecial v → u = v) →\n    (¬ ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n → t (n + p) = t n) →\n    let xi : ℝ := tsum (fun n : ℕ => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))\n    ∃ rho : ℝ, 2 < rho ∧\n      Set.Infinite {r : ℚ | abs (xi - (r : ℝ)) < 1 / Real.rpow (r.den : ℝ) rho}\n",
+    "state": "preparing",
+    "target_digest": "c648baf89f1ea45233380fd7fbc5039ae1d12da5127ed78baa7fb87bb94b53fe"
+  },
+  "target_id": "proposition"
+}
